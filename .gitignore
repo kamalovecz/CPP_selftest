@@ -1,5 +1,7 @@
 # Ignore CI build directory
 build/
+build_robotics_restructured/
+robotics_tests/build*/
 xcuserdata
 cmake-build-debug/
 .idea/
