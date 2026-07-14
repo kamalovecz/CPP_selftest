@@ -2,6 +2,8 @@
 
 本文档记录在当前工程中新增一个功能模块并编写 GoogleTest 测试的完整流程。示例覆盖了线程池（`ThreadPool`）、最近点对（`closest_pair`）、搬桌子（`moving_tables`）等模块，读者可按相同模式添加任意新算法。
 
+如果需要按照 Issue、分支、PR、merge、push 和 Release 管理学习进度，请先阅读根目录的 [`README_WORKFLOW_CN.md`](../README_WORKFLOW_CN.md)。
+
 ## 1. 整体架构
 
 工程采用四层结构，各层职责如下：
