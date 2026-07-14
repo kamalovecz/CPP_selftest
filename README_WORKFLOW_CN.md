@@ -244,3 +244,96 @@ git tag -a vYYYY.MM.DD-HHMM -m "Release vYYYY.MM.DD-HHMM"
 ```
 
 这样仓库会同时保存代码、测试、学习任务、审核记录和阶段性版本，后续复盘会更清晰。
+
+## 12. Agent 能力扩展路线
+
+本仓库可以逐步从“普通 C++ 学习仓库”扩展为“Agent 辅助学习仓库”。推荐架构如下：
+
+```text
+Codex = Agent 执行器
+AGENTS.md = 仓库级工程规则
+README_WORKFLOW_CN.md = 学习和 Git 工作流
+GoogleTest + CMake = 代码正确性验证
+GitHub Issues / PR / Releases = 任务、审核和版本管理
+Superpowers = Agent 的 TDD、计划、审查和分支收尾能力
+Spec Kit = 后续大型功能的规格驱动开发能力
+```
+
+使用原则：
+
+- 小型学习任务，例如 `Stack`、`Queue`、`Binary Search`，优先使用当前工作流加 Superpowers。
+- 大型项目，例如算法可视化、路径规划库、机器人控制模块，再考虑引入 Spec Kit。
+- 不让 Agent 直接随意写代码；先明确 Issue、目标、测试和验收标准。
+- 对新增算法和数据结构，优先执行 TDD：先写失败测试，再写最小实现，再重构。
+
+## 13. Superpowers 本地安装与使用
+
+Superpowers 是一组 Agent skills 和软件开发方法论，用来强化 Codex 的计划、TDD、调试、代码审查和分支完成流程。
+
+本机当前安装方式：
+
+```bash
+git clone https://github.com/obra/superpowers.git ~/.codex/superpowers
+codex plugin add superpowers@openai-api-curated
+```
+
+已安装的 Codex 插件可以用下面命令确认：
+
+```bash
+codex plugin list
+```
+
+看到类似结果即表示安装成功：
+
+```text
+superpowers@openai-api-curated  installed, enabled
+```
+
+本地源码副本位置：
+
+```text
+~/.codex/superpowers
+```
+
+Codex 插件缓存位置类似：
+
+```text
+~/.codex/plugins/cache/openai-api-curated/superpowers/<version-or-hash>/
+```
+
+Superpowers 提供的核心能力包括：
+
+- `brainstorming`：动手写代码前先澄清目标和设计。
+- `writing-plans`：把设计拆成可执行任务。
+- `test-driven-development`：执行 RED-GREEN-REFACTOR。
+- `requesting-code-review`：在任务完成后请求代码审查。
+- `verification-before-completion`：完成前确认构建和测试真的通过。
+- `finishing-a-development-branch`：完成分支收尾、合并或保留 PR。
+- `systematic-debugging`：按系统化步骤定位根因。
+
+在本仓库中使用 Superpowers 时，推荐这样向 Codex 提需求：
+
+```text
+使用 Superpowers 的 TDD 流程，为 robotics_tests 新增 Stack<T> 数据结构：
+1. 先创建或引用对应 Issue；
+2. 从最新 main 创建 feature/stack；
+3. 先写 GoogleTest 测试；
+4. 再实现最小代码；
+5. 运行 CMake 和 CTest；
+6. 提交并准备 PR。
+```
+
+更新 Superpowers 本地源码副本：
+
+```bash
+git -C ~/.codex/superpowers pull
+```
+
+刷新 Codex 插件市场缓存或升级插件时，使用：
+
+```bash
+codex plugin marketplace upgrade
+codex plugin add superpowers@openai-api-curated
+```
+
+如果 Codex 当前会话没有识别新安装的 skills，重新打开 Codex 会话后再使用。
