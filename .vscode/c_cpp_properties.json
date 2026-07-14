@@ -1,0 +1,20 @@
+{
+    "configurations": [
+        {
+            "name": "Win32 MinGW",
+            "includePath": [
+                "${workspaceFolder}/robotics_tests/tests/common",
+                "${workspaceFolder}/googletest/include",
+                "${workspaceFolder}/googlemock/include",
+                "${workspaceFolder}/robotics_tests/include"
+            ],
+            "defines": [],
+            "compilerPath": "D:/huanjing/mingw64/mingw64/bin/g++.exe",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-x64",
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ],
+    "version": 4
+}

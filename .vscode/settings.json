@@ -1,0 +1,22 @@
+{
+    "cmake.configureOnOpen": false,
+    "cmake.sourceDirectory": "${workspaceFolder}/robotics_tests",
+    "cmake.buildDirectory": "${workspaceFolder}/build_robotics",
+    "cmake.generator": "Ninja",
+    "cmake.configureArgs": [
+        "-DCMAKE_CXX_COMPILER=D:/huanjing/mingw64/mingw64/bin/g++.exe",
+        "-DCMAKE_C_COMPILER=D:/huanjing/mingw64/mingw64/bin/gcc.exe"
+    ],
+    "cmake.buildArgs": ["-j", "8"],
+    "cmake.parallelJobs": 8,
+    "C_Cpp.default.compilerPath": "D:/huanjing/mingw64/mingw64/bin/g++.exe",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.intelliSenseMode": "gcc-x64",
+    "files.associations": {
+        "*.hpp": "cpp",
+        "*.h": "cpp",
+        "array": "cpp",
+        "cmath": "cpp",
+        "vector": "cpp"
+    }
+}

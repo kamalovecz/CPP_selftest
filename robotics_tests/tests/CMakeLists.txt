@@ -1,0 +1,13 @@
+function(add_robotics_test target source test_name)
+    add_executable(${target} ${source})
+    target_link_libraries(${target} PRIVATE robotics_core gtest_main gmock_main)
+    add_test(NAME ${test_name} COMMAND ${target})
+endfunction()
+
+add_robotics_test(common_test common/common_test.cpp Common)
+add_robotics_test(kinematics_test kinematics/kinematics_test.cpp Kinematics)
+add_robotics_test(trajectory_test trajectory/trajectory_test.cpp Trajectory)
+add_robotics_test(control_test control/control_test.cpp Control)
+add_robotics_test(thread_pool_test common/thread_pool_test.cpp ThreadPool)
+add_robotics_test(closest_point_test common/closest_point_test.cpp ClosestPoint)
+add_robotics_test(moving_tables_test common/moving_tables_test.cpp MovingTables)

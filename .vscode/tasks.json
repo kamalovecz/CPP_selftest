@@ -1,0 +1,84 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-robotics-configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-G", "Ninja",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_CXX_COMPILER=D:/huanjing/mingw64/mingw64/bin/g++.exe",
+                "-DCMAKE_C_COMPILER=D:/huanjing/mingw64/mingw64/bin/gcc.exe",
+                "-S", "${workspaceFolder}/robotics_tests",
+                "-B", "${workspaceFolder}/build_robotics"
+            ],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "CMake 配置 robotics_tests (Debug)"
+        },
+        {
+            "label": "build-robotics",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build_robotics",
+                "--config", "Debug",
+                "-j", "8"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "dependsOn": ["build-robotics-configure"],
+            "problemMatcher": ["$gcc"],
+            "detail": "编译全部机器人测试目标"
+        },
+        {
+            "label": "build-gtest-configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-G", "Ninja",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_CXX_COMPILER=D:/huanjing/mingw64/mingw64/bin/g++.exe",
+                "-DCMAKE_C_COMPILER=D:/huanjing/mingw64/mingw64/bin/gcc.exe",
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build"
+            ],
+            "problemMatcher": [],
+            "detail": "CMake 配置 googletest 框架 (Release)"
+        },
+        {
+            "label": "build-gtest",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "-j", "8"
+            ],
+            "dependsOn": ["build-gtest-configure"],
+            "problemMatcher": ["$gcc"],
+            "detail": "编译 googletest 静态库 (gtest, gmock)"
+        },
+        {
+            "label": "ctest-all",
+            "type": "shell",
+            "command": "ctest",
+            "args": [
+                "--test-dir", "${workspaceFolder}/build_robotics",
+                "--output-on-failure"
+            ],
+            "group": "test",
+            "problemMatcher": [],
+            "detail": "运行全部机器人测试"
+        },
+        {
+            "label": "build-all",
+            "dependsOrder": "sequence",
+            "dependsOn": ["build-gtest", "build-robotics"],
+            "problemMatcher": [],
+            "detail": "先编译 googletest 库，再编译机器人测试"
+        }
+    ]
+}
