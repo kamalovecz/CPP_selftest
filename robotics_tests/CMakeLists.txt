@@ -14,6 +14,7 @@ add_library(robotics_core
     src/thread_pool.cpp
     src/closest_pair.cpp
     src/moving_tables.cpp
+    src/count_queues.cpp
 )
 
 target_include_directories(robotics_core
